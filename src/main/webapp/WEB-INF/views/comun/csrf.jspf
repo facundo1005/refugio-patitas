@@ -1,0 +1,2 @@
+<%-- Token CSRF: obligatorio en todo formulario POST (Jakarta MVC lo valida) --%>
+<input type="hidden" name="${mvc.csrf.name}" value="${mvc.csrf.token}">

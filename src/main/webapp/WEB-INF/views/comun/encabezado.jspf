@@ -1,0 +1,48 @@
+<%--
+  Encabezado común a todas las páginas: <head>, menú y mensajes al usuario.
+  Antes de incluirlo, cada página define:
+    titulo  -> título de la pestaña
+    seccion -> opción del menú resaltada (inicio | animales | solicitudes | historial)
+  IMPORTANTE (XSS): todo dato ingresado por usuarios se muestra con <c:out> o fn:escapeXml.
+--%>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+<c:set var="base" value="${ctx}/app" />
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><c:out value="${titulo}" /> | Patitas Traviesas</title>
+    <link rel="stylesheet" href="${ctx}/css/estilos.css">
+    <script src="${ctx}/js/app.js" defer></script>
+</head>
+<body>
+<header class="barra">
+    <div class="barra__contenido">
+        <a class="marca" href="${base}/">
+            <span class="marca__icono" aria-hidden="true">🐾</span>
+            <span>Patitas Traviesas</span>
+        </a>
+        <nav class="menu" aria-label="Menú principal">
+            <a href="${base}/" class="${seccion == 'inicio' ? 'activo' : ''}">Inicio</a>
+            <a href="${base}/animales" class="${seccion == 'animales' ? 'activo' : ''}">Animales</a>
+            <a href="${base}/solicitudes" class="${seccion == 'solicitudes' ? 'activo' : ''}">Solicitudes</a>
+            <a href="${base}/solicitudes/historial" class="${seccion == 'historial' ? 'activo' : ''}">Historial</a>
+        </nav>
+    </div>
+</header>
+
+<main class="contenedor">
+    <c:if test="${empty sinMensajes}">
+        <c:if test="${not empty mensajes.exito}">
+            <div class="alerta alerta--exito" role="status"><c:out value="${mensajes.exito}" /></div>
+        </c:if>
+        <c:if test="${not empty mensajes.error}">
+            <div class="alerta alerta--error" role="alert"><c:out value="${mensajes.error}" /></div>
+        </c:if>
+    </c:if>
+    <c:if test="${not empty errorGeneral}">
+        <div class="alerta alerta--error" role="alert"><c:out value="${errorGeneral}" /></div>
+    </c:if>
